@@ -72,7 +72,7 @@
   
   The top-level key `mcpServers` and the stdio fields are the same, so the `glossary` entry was accepted as it was. The `aws` entry was not. `claude mcp add-json` rejected `{"url": "https://knowledge-mcp.global.api.aws"}` with "Invalid configuration", and the `.mcp.json` written by `claude mcp add` had `"type": "http"` for aws and `"type": "stdio"` for glossary. So Claude Code wants the transport written out, while our agent decides it only from whether `url` exists.
   
-  Right after, I added them, `claude mcp get` showed both servers as "Pending approval". The documentation explains that Claude Code asks before it uses project-scoped servers from `.mcp.json`, because that file can come from someone else's repository. Our agent starts every server in the file without asking.
+  Right after I added them, `claude mcp get` showed both servers as "Pending approval". The documentation explains that Claude Code asks before it uses project-scoped servers from `.mcp.json`, because that file can come from someone else's repository. Our agent starts every server in the file without asking.
   
   Claude Code also has some features that the exercise file does not have:
   
